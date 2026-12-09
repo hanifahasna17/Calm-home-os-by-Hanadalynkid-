@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE CALM HOME OS — Sistem Rumah Sat-Set &amp; Anti-Burnout | By Hanadalynkid</title>
+  <style>
+    :root {
+      --bg: #F5EFE6;
+      --surface: #FAF7F2;
+      --card: #FFFFFF;
+      --text: #2B2A28;
+      --muted: #6E6A63;
+      --sage: #4F6D5B;
+      --sage-dark: #3C5446;
+      --sage-soft: #E5ECE7;
+      --terracotta: #C97A5B;
+      --terracotta-soft: #F7E8E2;
+      --border: #E4DDD2;
+      --shadow: 0 8px 24px rgba(43, 42, 40, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 56px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .top-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-brand {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .status-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      h1 {
+        font-size: 20px;
+      }
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--sage);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: var(--sage-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage);
+      transition: width 0.25s ease;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: #F3EDE3;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--sage);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--terracotta-soft);
+      border: 1px solid #EBD0C5;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .timer-display {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--terracotta);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 560px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    td input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    td input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--sage);
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .add-row input, .add-row select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .add-row input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-badges">
+        <span class="badge badge-sage">Interactive Home &amp; Meal Planner</span>
+        <span class="badge badge-brand">By Hanadalynkid</span>
+      </div>
+      <h1>THE CALM HOME OS</h1>
+      <p class="subtitle">Sistem Rumah Sat-Set &amp; Anti-Burnout — Checklist Harian, Reset Malam 15 Menit, Rotasi Menu 2 Minggu &amp; Daftar Belanja</p>
+      <div class="status-note">✓ Bisa dibuka offline &amp; online • Data otomatis tersimpan di perangkat ini</div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="daily">Harian &amp; Reset 15m</button>
+      <button type="button" class="tab-btn" data-tab="zones">Mingguan &amp; Bulanan</button>
+      <button type="button" class="tab-btn" data-tab="meals">Menu 2 Minggu</button>
+      <button type="button" class="tab-btn" data-tab="shopping">Daftar Belanja</button>
+    </div>
+
+    <!-- TAB 1: HARIAN & RESET 15 MENIT -->
+    <section id="daily" class="panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Checklist Rutinitas Harian</h2>
+          <button type="button" class="btn btn-secondary" id="resetDailyBtn">Reset Centang</button>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Progres Hari Ini</span>
+            <span id="dailyProgressText">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="dailyProgressFill"></div>
+          </div>
+        </div>
+        <div class="add-row">
+          <input type="text" id="newDailyInput" placeholder="Tambah tugas harian kustom..." />
+          <button type="button" class="btn btn-primary" id="addDailyBtn">+ Tambah</button>
+        </div>
+        <div class="checklist" id="dailyList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Reset Malam 15 Menit (Closing Shift)</h2>
+          <button type="button" class="btn btn-secondary" id="resetNightBtn">Reset Centang</button>
+        </div>
+        <div class="timer-box">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--terracotta);">TIMER RESET MALAM</div>
+            <div class="timer-display" id="timerDisplay">15:00</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="startTimerBtn">Mulai</button>
+            <button type="button" class="btn btn-secondary" id="pauseTimerBtn">Jeda</button>
+            <button type="button" class="btn btn-danger" id="resetTimerBtn">Ulang</button>
+          </div>
+        </div>
+        <div class="checklist" id="nightList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MINGGUAN & BULANAN -->
+    <section id="zones" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Pembagian Zona Mingguan</h2>
+          <button type="button" class="btn btn-secondary" id="resetWeeklyBtn">Reset Centang</button>
+        </div>
+        <div class="checklist" id="weeklyList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Perawatan &amp; Evaluasi Bulanan</h2>
+          <button type="button" class="btn btn-secondary" id="resetMonthlyBtn">Reset Centang</button>
+        </div>
+        <div class="checklist" id="monthlyList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ROTASI MENU 2 MINGGU -->
+    <section id="meals" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Rotasi Menu Masakan 2 Minggu</h2>
+          <button type="button" class="btn btn-secondary" id="clearMealsBtn">Kosongkan Isian</button>
+        </div>
+        <p style="margin-top: 0; font-size: 13px; color: var(--muted);">Klik kolom menu untuk mengetik rencana masakan keluarga. Setiap ketikan otomatis tersimpan.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 92px;">Hari</th>
+                <th>Minggu 1 — Sarapan</th>
+                <th>Minggu 1 — Siang / Malam</th>
+                <th>Minggu 2 — Sarapan</th>
+                <th>Minggu 2 — Siang / Malam</th>
+              </tr>
+            </thead>
+            <tbody id="mealTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DAFTAR BELANJA -->
+    <section id="shopping" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Daftar Belanja Pintar</h2>
+          <button type="button" class="btn btn-danger" id="clearBoughtBtn">Hapus yang Tercatat</button>
+        </div>
+        <div class="add-row">
+          <input type="text" id="newShopItem" placeholder="Tulis bahan / kebutuhan rumah..." />
+          <select id="newShopCategory">
+            <option value="Protein &amp; Lauk">Protein &amp; Lauk</option>
+            <option value="Sayur &amp; Buah">Sayur &amp; Buah</option>
+            <option value="Bumbu &amp; Sembako">Bumbu &amp; Sembako</option>
+            <option value="Kebutuhan Rumah">Kebutuhan Rumah</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="addShopBtn">+ Tambah</button>
+        </div>
+        <div class="checklist" id="shoppingList"></div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>THE CALM HOME OS</strong> — Sistem Rumah Sat-Set &amp; Anti-Burnout &bull; <strong>By Hanadalynkid</strong>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "calm_home_os_hanadalynkid_v1";
+
+    const defaultData = {
+      daily: [
+        { text: "Buka tirai & rapikan tempat tidur segera setelah bangun", done: false },
+        { text: "Cek menu hari ini & keluarkan bahan beku dari freezer", done: false },
+        { text: "Cuci piring kotor (bak cuci kosong setelah makan)", done: false },
+        { text: "Lap meja makan, kompor & area dapur utama", done: false },
+        { text: "Sapu area lalu lintas utama & masukkan baju kotor ke keranjang", done: false }
+      ],
+      night: [
+        { text: "Menit 0–4: Kosongkan bak cuci piring, lap dapur & pastikan kompor aman", done: false },
+        { text: "Menit 5–8: Kembalikan bantal sofa, mainan, buku & barang tercecer", done: false },
+        { text: "Menit 9–12: Siapkan tas, pakaian & keperluan esok pagi agar sat-set", done: false },
+        { text: "Menit 13–15: Cek kunci pintu/jendela, matikan lampu berlebih & istirahat", done: false }
+      ],
+      weekly: [
+        { text: "Senin (Kamar Tidur) — Ganti seprai, sarung bantal & lap debu nakas", done: false },
+        { text: "Selasa (Kamar Mandi) — Sikat lantai, kloset, wastafel & ganti handuk", done: false },
+        { text: "Rabu (Dapur & Kulkas) — Sortir isi kulkas & lap rak bumbu/microwave", done: false },
+        { text: "Kamis (Ruang Tamu & Kerja) — Lap furnitur, layar elektronik & rapikan kabel", done: false },
+        { text: "Jumat (Lantai Rumah) — Sapu & pel seluruh ruangan serta teras depan", done: false },
+        { text: "Sabtu (Laundry) — Cuci utama, keringkan, lipat/setrika & masuk lemari", done: false },
+        { text: "Minggu (Perencanaan) — Susun rotasi menu pekan depan & daftar belanja", done: false }
+      ],
+      monthly: [
+        { text: "Cuci filter AC, bersihkan bilah kipas angin & ventilasi udara", done: false },
+        { text: "Bersihkan kerak teko/dispenser, saringan cooker hood & karet kulkas", done: false },
+        { text: "Jalankan pembersihan tabung mesin cuci & saringan saluran kamar mandi", done: false },
+        { text: "Cek tanggal kedaluwarsa kotak P3K, obat, pembersih & stok dapur", done: false }
+      ],
+      meals: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"].map((day) => ({
+        day,
+        m1_bf: "",
+        m1_main: "",
+        m2_bf: "",
+        m2_main: ""
+      })),
+      shopping: [
+        { name: "Telur ayam, daging ayam / ikan segar", category: "Protein & Lauk", done: false },
+        { name: "Tahu, tempe & sumber protein nabati", category: "Protein & Lauk", done: false },
+        { name: "Sayur hijau, wortel, tomat & buah harian", category: "Sayur & Buah", done: false },
+        { name: "Bawang merah, bawang putih, cabai & minyak goreng", category: "Bumbu & Sembako", done: false },
+        { name: "Sabun cuci piring, deterjen & kantong sampah", category: "Kebutuhan Rumah", done: false }
+      ]
+    };
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        const base = cloneDefault();
+        return {
+          daily: Array.isArray(parsed.daily) ? parsed.daily : base.daily,
+          night: Array.isArray(parsed.night) ? parsed.night : base.night,
+          weekly: Array.isArray(parsed.weekly) ? parsed.weekly : base.weekly,
+          monthly: Array.isArray(parsed.monthly) ? parsed.monthly : base.monthly,
+          meals: Array.isArray(parsed.meals) && parsed.meals.length === 7 ? parsed.meals : base.meals,
+          shopping: Array.isArray(parsed.shopping) ? parsed.shopping : base.shopping
+        };
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateDailyProgress();
+    }
+
+    function renderChecklist(containerId, items, keyName) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      items.forEach((item, idx) => {
+        const label = document.createElement("label");
+        label.className = "check-item" + (item.done ? " done" : "");
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!item.done;
+        cb.addEventListener("change", () => {
+          state[keyName][idx].done = cb.checked;
+          saveState();
+          renderChecklist(containerId, state[keyName], keyName);
+        });
+
+        const span = document.createElement("span");
+        span.textContent = item.text;
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+    }
+
+    function updateDailyProgress() {
+      const total = state.daily.length;
+      const doneCount = state.daily.filter((i) => i.done).length;
+      const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+      document.getElementById("dailyProgressText").textContent = doneCount + " / " + total + " (" + pct + "%)";
+      document.getElementById("dailyProgressFill").style.width = pct + "%";
+    }
+
+    function renderMeals() {
+      const tbody = document.getElementById("mealTableBody");
+      tbody.innerHTML = "";
+      state.meals.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        const tdDay = document.createElement("td");
+        tdDay.innerHTML = "<strong>" + row.day + "</strong>";
+        tr.appendChild(tdDay);
+
+        ["m1_bf", "m1_main", "m2_bf", "m2_main"].forEach((field) => {
+          const td = document.createElement("td");
+          const input = document.createElement("input");
+          input.type = "text";
+          input.value = row[field] || "";
+          input.placeholder = "Tulis menu...";
+          input.addEventListener("input", (e) => {
+            state.meals[idx][field] = e.target.value;
+            saveState();
+          });
+          td.appendChild(input);
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderShopping() {
+      const container = document.getElementById("shoppingList");
+      container.innerHTML = "";
+      if (state.shopping.length === 0) {
+        container.innerHTML = '<div style="color: var(--muted); font-size: 13px;">Belum ada item belanja. Tambahkan melalui kolom di atas.</div>';
+        return;
+      }
+      state.shopping.forEach((item, idx) => {
+        const label = document.createElement("label");
+        label.className = "check-item" + (item.done ? " done" : "");
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!item.done;
+        cb.addEventListener("change", () => {
+          state.shopping[idx].done = cb.checked;
+          saveState();
+          renderShopping();
+        });
+
+        const span = document.createElement("span");
+        span.innerHTML = item.name + ' <small style="color: var(--muted);">• ' + item.category + "</small>";
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("addDailyBtn").addEventListener("click", () => {
+      const input = document.getElementById("newDailyInput");
+      const val = input.value.trim();
+      if (!val) return;
+      state.daily.push({ text: val, done: false });
+      input.value = "";
+      saveState();
+      renderChecklist("dailyList", state.daily, "daily");
+    });
+
+    document.getElementById("newDailyInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("addDailyBtn").click();
+    });
+
+    document.getElementById("resetDailyBtn").addEventListener("click", () => {
+      state.daily.forEach((i) => (i.done = false));
+      saveState();
+      renderChecklist("dailyList", state.daily, "daily");
+    });
+
+    document.getElementById("resetNightBtn").addEventListener("click", () => {
+      state.night.forEach((i) => (i.done = false));
+      saveState();
+      renderChecklist("nightList", state.night, "night");
+    });
+
+    document.getElementById("resetWeeklyBtn").addEventListener("click", () => {
+      state.weekly.forEach((i) => (i.done = false));
+      saveState();
+      renderChecklist("weeklyList", state.weekly, "weekly");
+    });
+
+    document.getElementById("resetMonthlyBtn").addEventListener("click", () => {
+      state.monthly.forEach((i) => (i.done = false));
+      saveState();
+      renderChecklist("monthlyList", state.monthly, "monthly");
+    });
+
+    document.getElementById("clearMealsBtn").addEventListener("click", () => {
+      state.meals.forEach((r) => {
+        r.m1_bf = "";
+        r.m1_main = "";
+        r.m2_bf = "";
+        r.m2_main = "";
+      });
+      saveState();
+      renderMeals();
+    });
+
+    document.getElementById("addShopBtn").addEventListener("click", () => {
+      const input = document.getElementById("newShopItem");
+      const cat = document.getElementById("newShopCategory").value;
+      const val = input.value.trim();
+      if (!val) return;
+      state.shopping.unshift({ name: val, category: cat, done: false });
+      input.value = "";
+      saveState();
+      renderShopping();
+    });
+
+    document.getElementById("newShopItem").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("addShopBtn").click();
+    });
+
+    document.getElementById("clearBoughtBtn").addEventListener("click", () => {
+      state.shopping = state.shopping.filter((i) => !i.done);
+      saveState();
+      renderShopping();
+    });
+
+    let remainingSeconds = 15 * 60;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return m + ":" + s;
+    }
+
+    function updateTimerText() {
+      document.getElementById("timerDisplay").textContent = formatTime(remainingSeconds);
+    }
+
+    document.getElementById("startTimerBtn").addEventListener("click", () => {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerText();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }, 1000);
+    });
+
+    document.getElementById("pauseTimerBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    });
+
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      remainingSeconds = 15 * 60;
+      updateTimerText();
+    });
+
+    renderChecklist("dailyList", state.daily, "daily");
+    renderChecklist("nightList", state.night, "night");
+    renderChecklist("weeklyList", state.weekly, "weekly");
+    renderChecklist("monthlyList", state.monthly, "monthly");
+    renderMeals();
+    renderShopping();
+    updateDailyProgress();
+    updateTimerText();
+  </script>
+</body>
+</html>
